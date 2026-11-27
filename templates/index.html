@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGN2VOICE | KSL Translator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>SIGN2VOICE</h1>
+        <p>Every Sign Deserves a Voice.</p>
+    </header>
+
+    <main>
+        <h2>Welcome to SIGN2VOICE</h2>
+        <p>AI-powered Kenyan Sign Language to English Speech Translation.</p>
+
+        <section>
+            <h3>Live Camera</h3>
+           <div class="camera-container">
+    <video id="camera" autoplay playsinline muted></video>
+    <canvas id="outputCanvas"></canvas>
+   
+</div>
+            <p id="cameraStatus">Camera is not started.</p>
+
+            <button id="startCamera">Start Camera</button>
+            <button id="stopCamera">Stop Camera</button>
+        </section>
+
+        <div class="recording-controls">
+
+    <input
+        type="text"
+        id="signLabel"
+        placeholder="Enter sign name, e.g. HELLO"
+    >
+
+    <button id="startRecording">
+        Start Recording
+    </button>
+
+    <button id="stopRecording">
+        Stop Recording
+    </button>
+
+    <button id="downloadDataset">
+        Download Dataset
+    </button>
+
+</div>
+
+<p id="recordingStatus">Recording is inactive.</p>
+
+        <section>
+            <h3>English Translation</h3>
+            <p id="translation">Your translation will appear here.</p>
+
+            <button id="speakButton">Speak English</button>
+            <button id="clearButton">Clear Translation</button>
+        </section>
+
+        <section>
+            <h3>Test English Voice</h3>
+            <button class="demo" data-text="Good morning, class.">
+                Good morning, class
+            </button>
+
+            <button class="demo" data-text="Please sit down.">
+                Please sit down
+            </button>
+
+            <button class="demo" data-text="Thank you, everyone.">
+                Thank you
+            </button>
+        </section>
+
+        <p>
+            Note: This is an early prototype. The demo buttons test
+            English speech; automatic KSL recognition is not yet trained.
+        </p>
+    </main>
+
+    <script type="module" src="{{ url_for('static', filename='app.js') }}"></script>
+
+</body>
+</html>

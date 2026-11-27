@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGN2VOICE Photo Training</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            max-width: 500px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #1769aa;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        img {
+            max-width: 100%;
+            margin-top: 15px;
+        }
+
+        #status {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>SIGN2VOICE</h1>
+    <h2>Photo Training</h2>
+
+    <form id="photoForm">
+
+        <label for="label">English Translation</label>
+
+        <input
+            type="text"
+            id="label"
+            name="label"
+            placeholder="Example: HELLO"
+            required
+        >
+
+        <label for="photo">Upload KSL Sign Photo</label>
+
+        <input
+    type="file"
+    id="photo"
+    name="photos"
+    accept="image/jpeg,image/png,image/webp"
+    multiple
+    required
+>
+        >
+
+        <div id="preview"></div>
+
+        <button type="submit">Save Training Photo</button>
+
+    </form>
+
+    <p id="status"></p>
+
+</div>
+
+<script>
+const form = document.getElementById("photoForm");
+const photo = document.getElementById("photo");
+const preview = document.getElementById("preview");
+const status = document.getElementById("status");
+
+photo.addEventListener("change", function () {
+    preview.innerHTML = "";
+
+    Array.from(this.files).forEach(file => {
+        const image = document.createElement("img");
+        image.src = URL.createObjectURL(file);
+        image.style.width = "100px";
+        image.style.margin = "5px";
+        preview.appendChild(image);
+    });
+});
+
+    if (file) {
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+    }
+});
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    status.textContent = "Uploading photo...";
+
+    try {
+        const response = await fetch("/upload-photo", {
+            method: "POST",
+            body: new FormData(form)
+        });
+
+        const result = await response.json();
+
+        status.textContent = result.message || result.error;
+    } catch (error) {
+        status.textContent = "Upload failed. Please try again.";
+    }
+});
+</script>
+
+</body>
+</html>
